@@ -1,4 +1,4 @@
-# Evidenza tecnica — Threat Hunt TOR
+# Technical Evidence — TOR Threat Hunt
 
 ## 1. DeviceFileEvents
 
@@ -10,13 +10,13 @@ DeviceFileEvents
 | project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, Account = InitiatingProcessAccountName
 ```
 
-**Risultati (4 righe):**
+**Results (4 rows):**
 | Timestamp | ActionType | FileName |
 |---|---|---|
-| 31 ott 2026, 16:33:27 | FileRenamed | torrc |
-| 31 ott 2026, 16:32:48 | FileModified | tor-shopping-list.txt |
-| 31 ott 2026, 16:32:45 | FileModified | tor-shopping-list.txt |
-| 31 ott 2026, 16:32:13 | FileCreated | tor-shopping-list.lnk |
+| 31 Oct 2026, 16:33:27 | FileRenamed | torrc |
+| 31 Oct 2026, 16:32:48 | FileModified | tor-shopping-list.txt |
+| 31 Oct 2026, 16:32:45 | FileModified | tor-shopping-list.txt |
+| 31 Oct 2026, 16:32:13 | FileCreated | tor-shopping-list.lnk |
 
 ## 2. DeviceProcessEvents
 
@@ -28,7 +28,7 @@ DeviceProcessEvents
 | order by Timestamp desc
 ```
 
-**Risultato:** 24 eventi di processo, prevalentemente `firefox.exe` (il motore del browser TOR, basato su Firefox ESR) con alcune istanze di `tor.exe` (il demone che gestisce il circuito di anonimizzazione).
+**Result:** 24 process events, mostly `firefox.exe` (the TOR browser engine, based on Firefox ESR) with a few instances of `tor.exe` (the daemon that manages the anonymization circuit).
 
 ## 3. DeviceNetworkEvents
 
@@ -42,13 +42,13 @@ DeviceNetworkEvents
 | order by Timestamp desc
 ```
 
-**Risultati (3 righe):**
-| Timestamp | RemoteIP | RemotePort | Note |
+**Results (3 rows):**
+| Timestamp | RemoteIP | RemotePort | Notes |
 |---|---|---|---|
-| 31 ott 2026, 16:33:31 | 127.0.0.1 | 9150 | Proxy SOCKS locale di TOR Browser |
-| 31 ott 2026, 16:33:28 | 95.216.33.58 | 443 | Connessione esterna, porta mascherata da TOR come HTTPS |
-| 31 ott 2026, 16:33:28 | 194.55.13.207 | 443 | Connessione esterna, porta mascherata da TOR come HTTPS |
+| 31 Oct 2026, 16:33:31 | 127.0.0.1 | 9150 | Local SOCKS proxy of TOR Browser |
+| 31 Oct 2026, 16:33:28 | 95.216.33.58 | 443 | External connection, port disguised by TOR as HTTPS |
+| 31 Oct 2026, 16:33:28 | 194.55.13.207 | 443 | External connection, port disguised by TOR as HTTPS |
 
-## Note sul processo di onboarding del dispositivo
+## Notes on the Device Onboarding Process
 
-Il dispositivo `threat-hunt-lab` non era inizialmente onboardato correttamente su Microsoft Defender — il meccanismo di distribuzione automatica tramite Microsoft Defender for Cloud (basato su Azure Policy) non ha completato l'installazione dell'agente nonostante il piano "Server" risultasse attivo. Risolto scaricando ed eseguendo manualmente lo script di onboarding locale (`WindowsDefenderATPLocalOnboardingScript.cmd`) direttamente sulla VM, seguito da un test di rilevamento ufficiale per validare il flusso end-to-end prima di procedere con la caccia vera e propria.
+The `threat-hunt-lab` device was initially not correctly onboarded to Microsoft Defender — the automatic deployment mechanism via Microsoft Defender for Cloud (based on Azure Policy) did not complete the agent installation even though the "Server" plan showed as active. I resolved it by manually downloading and running the local onboarding script (`WindowsDefenderATPLocalOnboardingScript.cmd`) directly on the VM, followed by an official detection test to validate the end-to-end flow before proceeding with the actual hunt.
